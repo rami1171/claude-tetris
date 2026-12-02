@@ -12,7 +12,7 @@
   --kbd-bg: #22223a;
   --kbd-border: #3a3a5a;
   --kbd-text: #aaa;
-  --overlay: var(--overlay);
+  --overlay: rgba(15, 15, 23, 0.8);
   --shadow: rgba(0, 0, 0, 0.6);
   --title-shadow: rgba(0, 0, 0, 0.5);
   --danger: #e57373;
@@ -231,4 +231,231 @@ kbd {
 
 .theme-toggle:hover {
   border-color: var(--accent);
+}
+
+/* ---- Menú de pausa ---- */
+.pause-box { min-width: 220px; }
+
+.menu-btn {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: background 0.15s;
+}
+
+.menu-btn:hover { background: var(--accent-hover); }
+
+.pause-controls {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: left;
+}
+
+.pause-controls li { margin: 4px 0; }
+
+.menu-field {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.menu-field select {
+  background: var(--board);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+.menu-hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.pause-controls.hidden { display: none; }
+
+.pause-box > p {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: var(--accent);
+}
+
+/* ---- Records ---- */
+#start-title {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 6px;
+  color: var(--accent);
+}
+
+.records-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+
+.records-box.hidden,
+.name-form.hidden {
+  display: none;
+}
+
+.records-title {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--text);
+}
+
+.records-empty,
+.records-stats {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.records-table {
+  border-collapse: collapse;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.records-table td {
+  padding: 3px 8px;
+  text-align: left;
+}
+
+.records-table td:nth-child(3),
+.records-table td:nth-child(4) {
+  text-align: right;
+}
+
+.records-table tr.records-new {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+.name-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--accent);
+}
+
+.name-row {
+  display: flex;
+  gap: 6px;
+}
+
+#name-input {
+  width: 120px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--board);
+  color: var(--text);
+  font-size: 14px;
+}
+
+#name-save,
+#start-btn {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: none;
+  border-radius: 6px;
+  padding: 8px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#name-save:hover,
+#start-btn:hover {
+  background: var(--accent-hover);
+}
+
+#reset-records-btn {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 16px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#reset-records-btn:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* ---- Skins ---- */
+.skin-picker {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.skin-picker select {
+  background: var(--board);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: 13px;
+}
+
+html[data-skin="neon"] #board,
+html[data-skin="neon"] #next-canvas {
+  background: #000;
+}
+
+html[data-skin="neon"] {
+  --grid: #1a1a2e;
+}
+
+html[data-skin="pastel"] {
+  --grid: #e9e4ef;
+}
+
+html[data-skin="pastel"] #board,
+html[data-skin="pastel"] #next-canvas {
+  background: #fbf8ff;
+}
+
+html[data-skin="pixel"] #board,
+html[data-skin="pixel"] #next-canvas {
+  background: #14141c;
+}
+
+html[data-skin="pixel"] {
+  --grid: #20202c;
 }

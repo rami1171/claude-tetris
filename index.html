@@ -8,6 +8,7 @@
 </head>
 <body>
   <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Cambiar a modo claro">☀️ Claro</button>
+  <label class="skin-picker" for="skin-select">Skin <select id="skin-select"></select></label>
   <div class="wrapper">
     <h1 class="title" aria-label="TETRIS">
       <span style="--c:#f7768e">T</span><span style="--c:#ff9e64">E</span><span style="--c:#e0af68">T</span><span style="--c:#9ece6a">R</span><span style="--c:#7dcfff">I</span><span style="--c:#bb9af7">S</span>
@@ -43,7 +44,7 @@
             <li><kbd>↑</kbd> rotar</li>
             <li><kbd>↓</kbd> bajar</li>
             <li><kbd>Space</kbd> caída</li>
-            <li><kbd>P</kbd> pausa</li>
+            <li><kbd>P</kbd> / <kbd>Esc</kbd> pausa</li>
           </ul>
         </div>
       </aside>
@@ -53,7 +54,46 @@
       <div class="overlay-box">
         <p id="overlay-title">GAME OVER</p>
         <p id="overlay-score"></p>
+        <div id="go-records" class="records-box hidden">
+          <div id="name-form" class="name-form hidden">
+            <label for="name-input">¡Entraste al top 5! Tu nombre:</label>
+            <div class="name-row">
+              <input id="name-input" type="text" maxlength="12" autocomplete="off" />
+              <button id="name-save" type="button">Guardar</button>
+            </div>
+          </div>
+          <div id="go-table"></div>
+        </div>
         <button id="restart-btn">Reiniciar</button>
+      </div>
+    </div>
+
+    <div id="pause-menu" class="overlay hidden" role="dialog" aria-label="Menú de pausa">
+      <div class="overlay-box pause-box">
+        <p>PAUSA</p>
+        <button id="resume-btn" class="menu-btn" type="button">Reanudar</button>
+        <button id="pause-restart-btn" class="menu-btn" type="button">Reiniciar</button>
+        <button id="controls-btn" class="menu-btn" type="button" aria-expanded="false" aria-controls="controls-list">Ver controles</button>
+        <ul id="controls-list" class="pause-controls hidden">
+          <li><kbd>←</kbd><kbd>→</kbd> mover</li>
+          <li><kbd>↑</kbd> / <kbd>X</kbd> rotar</li>
+          <li><kbd>↓</kbd> bajar</li>
+          <li><kbd>Space</kbd> caída</li>
+          <li><kbd>P</kbd> / <kbd>Esc</kbd> pausa</li>
+        </ul>
+        <label class="menu-field" for="start-level">Nivel inicial
+          <select id="start-level"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select>
+        </label>
+        <small class="menu-hint">Se aplica en la próxima partida</small>
+      </div>
+    </div>
+
+    <div id="start-screen" class="overlay">
+      <div class="overlay-box">
+        <p id="start-title">TETRIS</p>
+        <div id="start-table" class="records-box"></div>
+        <button id="start-btn" type="button">Jugar</button>
+        <button id="reset-records-btn" type="button">Resetear records</button>
       </div>
     </div>
     </div>

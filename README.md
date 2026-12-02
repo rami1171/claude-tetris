@@ -41,6 +41,7 @@ Es una versión jugable del Tetris clásico con todas las mecánicas que esperar
 - **Vista previa** de la siguiente pieza.
 - **Sistema de puntuación** clásico de Tetris (100 / 300 / 500 / 800 multiplicado por nivel).
 - **Niveles** que aumentan cada 10 líneas y aceleran la caída.
+- **Skins visuales** (Retro, Neón, Pastel, Pixel art) con selector; la elección se guarda en `localStorage`.
 - **Pausa** y **Game Over** con opción de reinicio.
 
 ---
@@ -84,7 +85,7 @@ Después abre `http://localhost:8000` en el navegador.
 | `↑` o `X` | Rotar la pieza en sentido horario |
 | `↓`       | Soft drop (bajar más rápido)      |
 | `Espacio` | Hard drop (caída instantánea)     |
-| `P`       | Pausar / reanudar                 |
+| `P` / `Esc` | Pausar / reanudar (menú de pausa: reanudar, reiniciar, ver controles, nivel inicial 1–10) |
 
 ---
 
@@ -163,6 +164,10 @@ Cuando una pieza recién generada ya colisiona al aparecer (`spawn`), se dispara
 ```
 
 ---
+
+## Records locales
+
+Al abrir el juego aparece una pantalla de inicio con el top 5 de puntuaciones, el mejor combo y el máximo de líneas en una partida. Todo se guarda en `localStorage` (clave `tetris-records`). Si tu puntuación entra en el top, al terminar la partida puedes escribir tu nombre (máx. 12 caracteres) y se resalta en la tabla. El botón **Resetear records** borra los datos (pide confirmación). Combo = bloques consecutivos que eliminan al menos una línea.
 
 ## Personalización
 
